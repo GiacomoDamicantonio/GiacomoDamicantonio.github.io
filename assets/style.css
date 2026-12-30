@@ -1,0 +1,692 @@
+/* giacomodamicantonio.github.io
+   One page, one stylesheet, no build step.
+
+   The page is white and the text is black, in one sans-serif family.
+   Colour is kept for the figures and for two marks: links are dark blue,
+   and "ours" is orange, as in the figures and the posters. */
+
+/* Lato, the font of the CV. The files are in assets/fonts, with their licence. */
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lato-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Lato;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lato-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/lato-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #16181d;
+  --muted: #5b6470;
+  --rule: #e4e6ea;
+  --rule-strong: #c5cad1;
+  --accent: #1a4080;
+  --accent-soft: rgba(26, 64, 128, 0.3);
+  --ours-bg: #fbe5d6;
+  --ours-line: #f5ba91;
+  --ours-text: #8a3c0b;
+  --panel: #f2f2f2;
+
+  --font: Lato, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --w-page: 70rem;
+  --pad: 2rem;
+  --w-mark: 7.5rem;
+  --w-fig: 24rem;
+  --nav-h: 3.25rem;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1114;
+    --text: #e6e8eb;
+    --muted: #9aa3ad;
+    --rule: #262a30;
+    --rule-strong: #414852;
+    --accent: #a9c1ee;
+    --accent-soft: rgba(169, 193, 238, 0.4);
+    --ours-bg: #3a2313;
+    --ours-line: #7a4a26;
+    --ours-text: #f5ba91;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 1.25rem);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Links inside running text are underlined, so they do not depend on colour alone. */
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.skip {
+  position: absolute;
+  left: -100rem;
+  top: 0.5rem;
+  z-index: 20;
+  padding: 0.4rem 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--rule-strong);
+  border-radius: 7px;
+}
+
+.skip:focus {
+  left: 0.5rem;
+}
+
+/* ---------- Navigation ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+@supports (backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px)) {
+  .nav {
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: var(--w-page);
+  height: var(--nav-h);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.nav__name {
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.nav__links {
+  display: flex;
+  gap: 1.75rem;
+  font-size: 0.9375rem;
+}
+
+.nav__links a {
+  color: var(--muted);
+}
+
+.nav__name:hover,
+.nav__links a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ---------- Page ---------- */
+
+.page {
+  max-width: var(--w-page);
+  margin: 0 auto;
+  padding: 0 var(--pad) 2.5rem;
+}
+
+/* ---------- Header ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  column-gap: 4.5rem;
+  align-items: start;
+  padding: 4.75rem 0 4rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 1.45rem + 2.9vw, 3.375rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+}
+
+.hero__role {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+/* The claim: the limitation of existing detectors, and what I do about it. */
+.hero__lead {
+  max-width: 37rem;
+  margin-top: 2rem;
+  font-size: clamp(1.25rem, 1.08rem + 0.62vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+
+.hero__lead strong {
+  font-weight: 650;
+}
+
+.hero__bio {
+  max-width: 39rem;
+  margin-top: 1.25rem;
+}
+
+.hero__photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ---------- Buttons and tags ---------- */
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hero .btns {
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.36rem 0.85rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.btn--sm {
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* "Ours" is orange in the figures; the same orange marks a Highlight paper. */
+.tag {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--ours-line);
+  border-radius: 999px;
+  background: var(--ours-bg);
+  color: var(--ours-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: 3rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.section__head h2 {
+  font-size: 1.4375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.section__note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Entries: a marker (date or group) and its text ---------- */
+
+.entries {
+  display: grid;
+  row-gap: 1rem;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: var(--w-mark) minmax(0, 1fr);
+  column-gap: 1.5rem;
+}
+
+.entry__mark {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6rem;
+}
+
+.entry__where {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.entry__detail {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* News: two columns, each read from top to bottom. */
+.news {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4rem;
+  row-gap: 0.9rem;
+}
+
+.news .entry {
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+/* ---------- Selected publications ---------- */
+
+.features {
+  display: grid;
+  row-gap: 3rem;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: var(--w-fig) minmax(0, 1fr);
+  column-gap: 2.75rem;
+  align-items: start;
+}
+
+/* The figures are SVG drawings with their own light gray ground (#f2f2f2). */
+.feature__fig {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel);
+  transition: border-color 0.12s ease;
+}
+
+.feature__fig:hover {
+  border-color: var(--rule-strong);
+}
+
+.feature__fig img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* The figures keep their light ground; soften them a little on the dark page. */
+  .feature__fig img {
+    filter: brightness(0.9);
+  }
+}
+
+.feature__body {
+  max-width: 39rem;
+  padding-top: 0.15rem;
+}
+
+.feature__venue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.feature__title {
+  margin-top: 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+}
+
+.feature__title a,
+.pub__title a {
+  color: inherit;
+}
+
+.feature__title a:hover,
+.pub__title a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.feature .pub__authors {
+  margin-top: 0.45rem;
+}
+
+.feature__summary {
+  margin-top: 0.75rem;
+}
+
+.feature .btns {
+  margin-top: 1rem;
+}
+
+/* ---------- Publication lists ---------- */
+
+.entries--pubs {
+  row-gap: 1.35rem;
+}
+
+.pub__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.pub__authors,
+.pub__venue {
+  font-size: 0.9375rem;
+}
+
+.pub__authors {
+  margin-top: 0.2rem;
+  color: var(--muted);
+}
+
+.pub__authors strong {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pub__venue {
+  margin-top: 0.1rem;
+}
+
+.pub__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  margin-left: 0.6rem;
+}
+
+.pub__note {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ---------- Experience next to education and service ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  column-gap: 4.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.split > .section {
+  border-top: 0;
+}
+
+.split__side > .section:first-child {
+  border-top: 0;
+}
+
+.split .entry {
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 64rem) {
+  :root {
+    --w-fig: 20rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 12.5rem;
+    column-gap: 3rem;
+  }
+
+  .feature {
+    column-gap: 2rem;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split__side > .section:first-child {
+    border-top: 1px solid var(--rule);
+  }
+
+  .split .entry {
+    grid-template-columns: var(--w-mark) minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+}
+
+@media (max-width: 58rem) {
+  .news {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .news .entry {
+    grid-template-columns: var(--w-mark) minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+}
+
+@media (max-width: 50rem) {
+  :root {
+    --pad: 1.5rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+    padding: 2.75rem 0 3rem;
+  }
+
+  .hero__photo {
+    order: -1;
+    width: 8rem;
+  }
+
+  .hero__lead {
+    margin-top: 1.5rem;
+  }
+
+  /* The figure moves above the text, so that its labels stay readable. */
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .feature__fig {
+    max-width: 27rem;
+  }
+
+  .section {
+    padding: 2.5rem 0;
+  }
+}
+
+@media (max-width: 36rem) {
+  :root {
+    --pad: 1.25rem;
+  }
+
+  .nav__name {
+    display: none;
+  }
+
+  .nav__links {
+    gap: 1.35rem;
+  }
+
+  .entry,
+  .news .entry,
+  .split .entry {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.1rem;
+  }
+
+  .entries {
+    row-gap: 1.1rem;
+  }
+
+  .pub__links {
+    display: flex;
+    margin: 0.15rem 0 0;
+  }
+
+  .feature__title {
+    font-size: 1.1875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .feature__fig {
+    transition: none;
+  }
+}
+
+@media print {
+  .nav,
+  .skip {
+    display: none;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+}
