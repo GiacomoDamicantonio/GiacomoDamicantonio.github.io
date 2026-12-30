@@ -1,5 +1,5 @@
 {
- "source": "GS-MoE (ICCV 2025), the two score plots of one test video: Figures/abnormal_topk.pdf and Figures/plot.pdf",
+ "source": "GS-MoE (ICCV 2025), Figures 2 and 3: the score plots of one training video at the end of training (abnormal_topk.pdf and plot.pdf)",
  "method": "Read from the rendered plots, pixel column by pixel column. Not the raw model output: the reading error is about 0.01 in score.",
  "snippets": 200,
  "score": [

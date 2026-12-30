@@ -119,7 +119,7 @@ def svg(title, body, defs=""):
 
 # --------------------------------------------------------------------------
 # 1. GS-MoE: top-k snippets (existing) against Gaussian kernels (ours)
-#    Example: the test video of the two score plots in the paper.
+#    Example: the training video of Figures 2 and 3 of the paper.
 # --------------------------------------------------------------------------
 def fig_gsmoe():
     with open(os.path.join(SRC, "gsmoe_scores.json")) as fh:
